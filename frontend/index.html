@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food App</title>
+</head>
+<body>
+    <h1>Food Microservice</h1>
+    <button onclick="loadFoods()">Load Foods</button>
+    <ul id="list"></ul>
+
+    <script>
+        function loadFoods() {
+            fetch('http://localhost:3001/foods')
+                .then(res => res.json())
+                .then(data => {
+                    const list = document.getElementById("list");
+                    list.innerHTML = "";
+                    data.forEach(food => {
+                        const li = document.createElement("li");
+                        li.textContent = food.name;
+                        list.appendChild(li);
+                    });
+                });
+        }
+    </script>
+</body>
+</html>
